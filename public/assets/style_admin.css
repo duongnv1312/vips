@@ -1,0 +1,224 @@
+/*!
+ * Start Bootstrap - SB Admin 2 Bootstrap Admin Theme (https://startbootstrap.com)
+ * Code licensed under the Apache License v2.0.
+ * For details, see http://www.apache.org/licenses/LICENSE-2.0.
+ */
+
+body {
+    background-color: #f8f8f8;
+}
+.navigation div svg{
+    max-width:25px;
+}
+.container{
+    width: 100%;
+    max-width: 100%;
+}
+.bg-c-yellow {
+    background: -webkit-gradient(linear, left top, right top, from(#fe9365), to(#feb798));
+    background: linear-gradient(to right, #fe9365, #feb798);
+}
+.bg-c-green {
+    background: -webkit-gradient(linear, left top, right top, from(#0ac282), to(#0df3a3));
+    background: linear-gradient(to right, #0ac282, #0df3a3);
+}
+.bg-c-pink {
+    background: -webkit-gradient(linear, left top, right top, from(#fe5d70), to(#fe909d));
+    background: linear-gradient(to right, #fe5d70, #fe909d);
+}
+.bg-c-lite-green {
+    background: -webkit-gradient(linear, left top, right top, from(#01a9ac), to(#01dbdf));
+    background: linear-gradient(to right, #01a9ac, #01dbdf);
+}
+.update-card {
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    -webkit-box-shadow: 0 1px 20px 0 rgba(69, 90, 100, 0.08);
+    box-shadow: 0 1px 20px 0 rgba(69, 90, 100, 0.08);
+    border: none;
+    margin-bottom: 30px;
+}
+.update-card .card-block{
+	min-height: 140px;
+}
+.card-block {
+    padding: 1.25rem;
+}
+.text-white {
+    color: #fff !important;
+}
+.text-right {
+    text-align: right;
+}
+.chartjs-size-monitor, .chartjs-size-monitor-expand, .chartjs-size-monitor-shrink {
+    position: absolute;
+    direction: ltr;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+    pointer-events: none;
+    visibility: hidden;
+    z-index: -1;
+}
+.update-card .card-footer {
+    background-color: transparent;
+    border-top: 1px solid #fff;
+}
+.update-card .text-right i{
+    font-size: 50px;
+    position: absolute;
+    right: 12px;
+    top: 45px;
+    color: #ffffffeb;
+}
+.update-card h4{
+	font-size: 40px;
+	margin:0px 0px 5px;
+}
+.update-card p{
+    margin: 0px;
+}
+.card-footer a:hover{
+	transition: all 0.5s ease-in-out;
+	padding-left:15px;
+}
+.update-card ul{
+	margin: 0px;
+}
+.update-card ul li{
+	
+}
+.table thead {
+    background-color: #51a3d3;
+    color: white; /* Màu chữ trắng */
+    letter-spacing: 1px; /* Khoảng cách giữa các chữ */
+    border-radius: 8px 8px 0 0; /* Bo góc phần đầu */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Bóng đổ nhẹ */
+}
+.table th {
+    font-weight: bold; /* Định dạng chữ đậm */
+}
+/* Sidebar */
+ .sidebar {
+   width: 250px;
+   height: 100vh;
+   background-color: #2c3e50;
+   color: white;
+   position: fixed;
+   left: 0;
+   top: 0;
+   padding: 20px 0;
+ }
+
+ .sidebar h2 {
+   text-align: center;
+   margin-bottom: 30px;
+   font-size: 24px;
+   color: #ecf0f1;
+ }
+
+ .sidebar a {
+       display: block;
+ padding: 10px 30px;
+ color: #fff;
+ text-decoration: none;
+ transition: background-color 0.3s ease;
+ }
+
+ .sidebar a:hover {
+   background-color: #34495e;
+    color: #fff;
+ }
+
+ /* Nội dung chính */
+.main-content {
+    margin-left: 250px;
+    padding: 20px;
+    width: calc(100% - 250px);
+    background: #fff;
+    margin-top: 40px;
+    min-height: 92vh;
+ }
+ .footer {
+   background-color: #4c4c4c;
+   color: #ecf0f1;
+   text-align: center;
+   padding: 7px 0;
+ }
+.main-content h1{
+	font-size: 32px;
+    margin: 0px 0px 15px;
+}
+
+/* Header */
+.header {
+  position: fixed;
+  top: 0;
+  left: 250px;
+  right: 0;
+  height: 40px;
+  background: #2c3e50;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  z-index: 999;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.header .left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header .title {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.header .right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.header input[type="text"] {
+  padding: 6px 10px;
+  border-radius: 4px;
+  border: none;
+}
+
+.notification {
+  position: relative;
+  cursor: pointer;
+}
+
+.notification sup {
+  background: red;
+  color: white;
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-size: 12px;
+  position: absolute;
+  top: -10px;
+  right: -10px;
+}
+
+.username {
+  cursor: pointer;
+}
+.link_admin{
+	color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+}
+#userDropdown{
+	background: none;
+    border: none;
+    color: #fff;
+}

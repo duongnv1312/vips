@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trịnh Công Sơn - Vietnam Copyright</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.min.css">
+    <style>
+        :root {
+            --bg-dark: #030712;
+            --bg-card: #111827;
+            --border-color: #1f2937;
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --blue-primary: #3b82f6;
+            --blue-dark: #2563eb;
+            --purple-light: #a78bfa;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        /* Header */
+        .main-header {
+            background: rgba(3, 7, 18, 0.98);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-box {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+        }
+
+        .search-input {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 0.5rem;
+        }
+
+        .search-input:focus {
+            background-color: var(--bg-card);
+            color: var(--text-primary);
+            border-color: var(--blue-primary);
+            box-shadow: 0 0 0 0.25rem rgba(59, 130, 246, 0.25);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, var(--bg-dark), rgba(3, 7, 18, 0.8), rgba(3, 7, 18, 0.4));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .artist-avatar {
+            width: 192px;
+            height: 192px;
+            border-radius: 1rem;
+            border: 4px solid var(--border-color);
+            object-fit: cover;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .badge-artist {
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: #60a5fa;
+            backdrop-filter: blur(10px);
+        }
+
+        .genre-badge {
+            background: rgba(147, 51, 234, 0.2);
+            color: var(--purple-light);
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background-color: var(--blue-primary);
+            border-color: var(--blue-primary);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--blue-dark);
+            border-color: var(--blue-dark);
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-card);
+            border-color: var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: #1f2937;
+            border-color: var(--border-color);
+            color: var(--text-primary);
+        }
+
+        /* Tabs */
+        .nav-tabs {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-tabs .nav-link {
+            border: none;
+            color: var(--text-secondary);
+            font-weight: 600;
+            padding: 1rem 0.5rem;
+            margin-right: 2rem;
+            background: transparent;
+            position: relative;
+        }
+
+        .nav-tabs .nav-link:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-tabs .nav-link.active {
+            color: #60a5fa;
+            background: transparent;
+        }
+
+        .nav-tabs .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: var(--blue-primary);
+        }
+
+        /* Cards */
+        .song-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .song-card:hover {
+            border-color: rgba(59, 130, 246, 0.5);
+        }
+
+        .song-card img {
+            transition: transform 0.5s;
+            aspect-ratio: 1;
+            object-fit: cover;
+        }
+
+        .song-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .play-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(3, 7, 18, 0.9), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 1rem;
+        }
+
+        .song-card:hover .play-overlay {
+            opacity: 1;
+        }
+
+        .play-btn {
+            background-color: var(--blue-primary);
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s;
+            transform: translateY(1rem);
+        }
+
+        .song-card:hover .play-btn {
+            transform: translateY(0);
+            background-color: var(--blue-dark);
+        }
+
+        .view-badge {
+            background: rgba(17, 24, 39, 0.8);
+            backdrop-filter: blur(5px);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+        }
+
+        /* Table */
+        .table-dark {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            overflow: hidden;
+        }
+
+        .table-dark thead {
+            background-color: rgba(31, 41, 55, 0.5);
+        }
+
+        .table-dark tbody tr {
+            border-top: 1px solid var(--border-color);
+            transition: background-color 0.2s;
+        }
+
+        .table-dark tbody tr:hover {
+            background-color: rgba(31, 41, 55, 0.3);
+        }
+
+        /* Info Cards */
+        .info-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+        }
+
+        .award-icon {
+            background: rgba(234, 179, 8, 0.2);
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            display: inline-flex;
+        }
+
+        /* Scrollbar */
+        .horizontal-scroll {
+            overflow-x: auto;
+            padding-bottom: 1rem;
+        }
+
+        .horizontal-scroll::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .horizontal-scroll::-webkit-scrollbar-track {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+        .horizontal-scroll::-webkit-scrollbar-thumb {
+            background: var(--blue-primary);
+            border-radius: 4px;
+        }
+
+        .text-muted {
+            color: var(--text-secondary) !important;
+        }
+		/* Footer Wrapper */
+.vc-footer {
+    background: #0b0c0e;
+    border-top: 1px solid #1f1f1f;
+    color: #ccc;
+    font-family: inherit;
+}
+
+.vc-footer__container {
+    max-width: 1280px;
+    margin: auto;
+    padding: 48px 16px;
+}
+
+.vc-footer__grid {
+    display: grid;
+    gap: 32px;
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+    .vc-footer__grid {
+        grid-template-columns: 2fr 1fr 1fr;
+    }
+}
+
+/* Company */
+.vc-footer__brand {
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.vc-footer__logo-wrap {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    padding: 8px;
+    border-radius: 10px;
+    margin-right: 12px;
+}
+
+.vc-footer__logo-icon {
+    width: 28px;
+    height: 28px;
+    color: #fff;
+}
+
+.vc-footer__brand-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: #fff;
+}
+
+.vc-footer__brand-sub {
+    font-size: 12px;
+    color: #60a5fa;
+}
+
+.vc-footer__desc {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+    color: #aaa;
+}
+
+.vc-footer__contact p {
+    margin-bottom: 4px;
+}
+
+/* Columns */
+.vc-footer__title {
+    color: #eee;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.vc-footer__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.vc-footer__link {
+    color: #bbb;
+    font-size: 14px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.vc-footer__link:hover {
+    color: #60a5fa;
+}
+
+/* Bottom */
+.vc-footer__bottom {
+    border-top: 1px solid #1f1f1f;
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 24px;
+    font-size: 14px;
+    color: #666;
+}
+
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header py-3">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 d-flex align-items-center">
+                    <button class="btn btn-link text-secondary me-3 p-0">
+                        <i class="bi bi-arrow-left fs-4"></i>
+                    </button>
+                    <div class="logo-box me-3">
+                        <i class="bi bi-music-note-beamed text-white fs-5"></i>
+                    </div>
+                    <div>
+                        <h1 class="h5 mb-0">Vietnam Copyright</h1>
+                        <small class="text-primary">Thông tin nhạc sĩ</small>
+                    </div>
+                </div>
+                <div class="col-md-6 mt-3 mt-md-0">
+                    <div class="position-relative">
+                        <input type="text" class="form-control search-input ps-5" placeholder="Tìm kiếm...">
+                        <i class="bi bi-search position-absolute top-50 translate-middle-y ms-3 text-muted"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=1920&h=600&fit=crop')"></div>
+        <div class="hero-overlay"></div>
+        <div class="container h-100">
+            <div class="row h-100 align-items-end hero-content pb-4">
+                <div class="col-12">
+                    <div class="row align-items-end">
+                        <div class="col-auto">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=600&fit=crop" alt="Trịnh Công Sơn" class="artist-avatar">
+                        </div>
+                        <div class="col">
+                            <span class="badge badge-artist px-3 py-2 mb-3">NGHỆ SĨ NHÂN DÂN</span>
+                            <h1 class="display-3 fw-bold mb-3">Trịnh Công Sơn</h1>
+                            <div class="d-flex flex-wrap gap-3 mb-4 text-muted">
+                                <div>
+                                    <i class="bi bi-calendar text-primary me-2"></i>
+                                    <span>1939 - 2001</span>
+                                </div>
+                                <div>
+                                    <i class="bi bi-geo-alt text-primary me-2"></i>
+                                    <span>Việt Nam</span>
+                                </div>
+                                <div>
+                                    <i class="bi bi-music-note text-primary me-2"></i>
+                                    <span class="badge genre-badge">Nhạc Trữ Tình</span>
+                                </div>
+                            </div>
+                            <div class="d-flex flex-wrap gap-3">
+                                <button class="btn btn-primary px-4">
+                                    <i class="bi bi-play-fill me-2"></i>
+                                    Nghe Playlist
+                                </button>
+                                <button class="btn btn-secondary px-4">
+                                    <i class="bi bi-heart me-2"></i>
+                                    Yêu Thích
+                                </button>
+                                <button class="btn btn-secondary px-4">
+                                    <i class="bi bi-share me-2"></i>
+                                    Chia Sẻ
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-auto">
+                            <div class="d-flex gap-4">
+                                <div class="text-center">
+                                    <div class="h2 fw-bold mb-0">612</div>
+                                    <small class="text-muted">Bài Hát</small>
+                                </div>
+                                <div class="text-center">
+                                    <div class="h2 fw-bold mb-0">125M</div>
+                                    <small class="text-muted">Lượt Xem</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="container py-5">
+        <!-- Tabs -->
+        <ul class="nav nav-tabs mb-4" id="contentTabs" role="tablist">
+            <li class="nav-item">
+                <a class="nav-link active" data-bs-toggle="tab" href="#featured">Bài Hát Nổi Bật</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#all-songs">Toàn Bộ Bài Hát</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#biography">Tiểu Sử</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#related">Nghệ Sĩ Liên Quan</a>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+            <!-- Featured Songs Tab -->
+            <div class="tab-pane fade show active" id="featured">
+                <h2 class="h3 fw-bold mb-4">Top 10 Bài Hát Nổi Tiếng Nhất</h2>
+                <div class="horizontal-scroll">
+                    <div class="d-flex gap-4" style="width: max-content;">
+                        <!-- Song Card 1 -->
+                        <div class="song-card" style="width: 224px;">
+                            <div class="position-relative overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&h=400&fit=crop" alt="Diễm Xưa" class="w-100">
+                                <div class="play-overlay">
+                                    <div class="play-btn">
+                                        <i class="bi bi-play-fill fs-4"></i>
+                                    </div>
+                                </div>
+                                <div class="position-absolute top-0 end-0 m-3">
+                                    <span class="view-badge">
+                                        <i class="bi bi-eye text-primary me-1"></i>
+                                        <span class="small fw-semibold">25M</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="p-3">
+                                <h5 class="fw-bold mb-1">Diễm Xưa</h5>
+                                <p class="text-muted small mb-0">1968</p>
+                            </div>
+                        </div>
+
+                        <!-- Song Card 2 -->
+                        <div class="song-card" style="width: 224px;">
+                            <div class="position-relative overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=400&h=400&fit=crop" alt="Biển Nhớ" class="w-100">
+                                <div class="play-overlay">
+                                    <div class="play-btn">
+                                        <i class="bi bi-play-fill fs-4"></i>
+                                    </div>
+                                </div>
+                                <div class="position-absolute top-0 end-0 m-3">
+                                    <span class="view-badge">
+                                        <i class="bi bi-eye text-primary me-1"></i>
+                                        <span class="small fw-semibold">18M</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="p-3">
+                                <h5 class="fw-bold mb-1">Biển Nhớ</h5>
+                                <p class="text-muted small mb-0">1969</p>
+                            </div>
+                        </div>
+
+                        <!-- Song Card 3 -->
+                        <div class="song-card" style="width: 224px;">
+                            <div class="position-relative overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=400&h=400&fit=crop" alt="Hạ Trắng" class="w-100">
+                                <div class="play-overlay">
+                                    <div class="play-btn">
+                                        <i class="bi bi-play-fill fs-4"></i>
+                                    </div>
+                                </div>
+                                <div class="position-absolute top-0 end-0 m-3">
+                                    <span class="view-badge">
+                                        <i class="bi bi-eye text-primary me-1"></i>
+                                        <span class="small fw-semibold">22M</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="p-3">
+                                <h5 class="fw-bold mb-1">Hạ Trắng</h5>
+                                <p class="text-muted small mb-0">1970</p>
+                            </div>
+                        </div>
+
+                        <!-- Additional cards would follow the same pattern -->
+                        <div class="song-card" style="width: 224px;">
+                            <div class="position-relative overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400&h=400&fit=crop" alt="Ru Em Từng Ngón Xuân Nồng" class="w-100">
+                                <div class="play-overlay">
+                                    <div class="play-btn">
+                                        <i class="bi bi-play-fill fs-4"></i>
+                                    </div>
+                                </div>
+                                <div class="position-absolute top-0 end-0 m-3">
+                                    <span class="view-badge">
+                                        <i class="bi bi-eye text-primary me-1"></i>
+                                        <span class="small fw-semibold">15M</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="p-3">
+                                <h5 class="fw-bold mb-1">Ru Em Từng Ngón Xuân Nồng</h5>
+                                <p class="text-muted small mb-0">1971</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- All Songs Tab -->
+            <div class="tab-pane fade" id="all-songs">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="h3 fw-bold mb-0">Toàn Bộ Tác Phẩm (15)</h2>
+                    <div class="d-flex gap-3">
+                        <div class="position-relative" style="width: 300px;">
+                            <input type="text" class="form-control search-input ps-5" placeholder="Tìm kiếm bài hát...">
+                            <i class="bi bi-search position-absolute top-50 translate-middle-y ms-3 text-muted"></i>
+                        </div>
+                        <select class="form-select search-input" style="width: auto;">
+                            <option value="views">Lượt xem</option>
+                            <option value="year">Năm phát hành</option>
+                            <option value="name">Tên bài hát</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th class="text-muted fw-semibold">#</th>
+                                <th class="text-muted fw-semibold">Tên Bài Hát</th>
+                                <th class="text-muted fw-semibold">Năm</th>
+                                <th class="text-muted fw-semibold">Thể Loại</th>
+                                <th class="text-muted fw-semibold">Lượt Xem</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="text-muted">1</td>
+                                <td class="fw-semibold">Diễm Xưa</td>
+                                <td class="text-muted">1968</td>
+                                <td><span class="badge genre-badge">Trữ Tình</span></td>
+                                <td class="text-muted">25M</td>
+                                <td><i class="bi bi-play-fill text-primary fs-5"></i></td>
+                            </tr>
+                            <tr>
+                                <td class="text-muted">2</td>
+                                <td class="fw-semibold">Biển Nhớ</td>
+                                <td class="text-muted">1969</td>
+                                <td><span class="badge genre-badge">Trữ Tình</span></td>
+                                <td class="text-muted">18M</td>
+                                <td><i class="bi bi-play-fill text-primary fs-5"></i></td>
+                            </tr>
+                            <tr>
+                                <td class="text-muted">3</td>
+                                <td class="fw-semibold">Hạ Trắng</td>
+                                <td class="text-muted">1970</td>
+                                <td><span class="badge genre-badge">Trữ Tình</span></td>
+                                <td class="text-muted">22M</td>
+                                <td><i class="bi bi-play-fill text-primary fs-5"></i></td>
+                            </tr>
+                            <tr>
+                                <td class="text-muted">4</td>
+                                <td class="fw-semibold">Ru Em Từng Ngón Xuân Nồng</td>
+                                <td class="text-muted">1971</td>
+                                <td><span class="badge genre-badge">Trữ Tình</span></td>
+                                <td class="text-muted">15M</td>
+                                <td><i class="bi bi-play-fill text-primary fs-5"></i></td>
+                            </tr>
+                            <tr>
+                                <td class="text-muted">5</td>
+                                <td class="fw-semibold">Một Cõi Đi Về</td>
+                                <td class="text-muted">1972</td>
+                                <td><span class="badge genre-badge">Trữ Tình</span></td>
+                                <td class="text-muted">20M</td>
+                                <td><i class="bi bi-play-fill text-primary fs-5"></i></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Biography Tab -->
+            <div class="tab-pane fade" id="biography">
+                <div class="row">
+                    <div class="col-lg-8">
+                        <h2 class="h3 fw-bold mb-4">Tiểu Sử Chi Tiết</h2>
+                        <div class="info-card">
+                            <p class="text-muted lh-lg mb-3">
+                                Trịnh Công Sơn (28/2/1939 - 1/4/2001) là một nhạc sĩ, ca sĩ, nhà thơ và họa sĩ người Việt Nam. Ông được coi là một trong những nhạc sĩ quan trọng và có ảnh hưởng nhất trong nền âm nhạc Việt Nam đương đại.
+                            </p>
+                            <p class="text-muted lh-lg mb-3">
+                                Sinh ra tại Đắk Lắk, lớn lên tại Huế, Trịnh Công Sơn bắt đầu sáng tác từ những năm 1950. Các tác phẩm của ông thường mang đậm tính nhân văn sâu sắc, phản ánh những vấn đề xã hội, chiến tranh và hòa bình, tình yêu và cuộc sống.
+                            </p>
+                            <p class="text-muted lh-lg mb-0">
+                                Với hơn 600 ca khúc sáng tác, Trịnh Công Sơn đã để lại một kho tàng âm nhạc vô giá cho nền văn hóa Việt Nam. Các tác phẩm nổi tiếng như "Diễm xưa", "Biển nhớ", "Hạ trắng", "Ru em từng ngón xuân nồng"... đã trở thành những kinh điển bất hủ.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 mt-4 mt-lg-0">
+                        <h3 class="h5 fw-bold mb-4">Thành Tựu & Giải Thưởng</h3>
+                        <div class="info-card mb-4">
+                            <div class="d-flex mb-3">
+                                <div class="award-icon me-3">
+                                    <i class="bi bi-award text-warning fs-5"></i>
+                                </div>
+                                <p class="text-muted mb-0 lh-lg">Giải thưởng Hồ Chí Minh về Văn học Nghệ thuật (2023)</p>
+                            </div>
+                            <div class="d-flex mb-3">
+                                <div class="award-icon me-3">
+                                    <i class="bi bi-award text-warning fs-5"></i>
+                                </div>
+                                <p class="text-muted mb-0 lh-lg">Nghệ sĩ Nhân dân Việt Nam</p>
+                            </div>
+                            <div class="d-flex">
+                                <div class="award-icon me-3">
+                                    <i class="bi bi-award text-warning fs-5"></i>
+                                </div>
+                                <p class="text-muted mb-0 lh-lg">Huân chương Độc lập hạng Nhất</p>
+                            </div>
+                        </div>
+
+                        <h3 class="h5 fw-bold mb-4">Thông Tin Thêm</h3>
+                        <div class="info-card">
+                            <div class="mb-3">
+                                <small class="text-muted d-block mb-1">Tổng số tác phẩm</small>
+                                <h4 class="h3 fw-bold mb-0">612 bài hát</h4>
+                            </div>
+                            <div class="mb-3">
+                                <small class="text-muted d-block mb-1">Lượt xem tổng</small>
+                                <h4 class="h3 fw-bold mb-0">125M</h4>
+                            </div>
+                            <div>
+                                <small class="text-muted d-block mb-1">Thời kỳ sáng tác</small>
+                                <h5 class="h5 fw-semibold mb-0">1950 - 2001</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Related Artists Tab -->
+            <div class="tab-pane fade" id="related">
+                <h2 class="h3 fw-bold mb-4">Nghệ Sĩ Cùng Thể Loại</h2>
+                <div class="row g-4">
+                    <div class="col-md-3">
+                        <div class="song-card">
+                            <div class="position-relative overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300&h=300&fit=crop" alt="Phạm Duy" class="w-100">
+                            </div>
+                            <div class="p-3">
+                                <h5 class="fw-bold mb-1">Phạm Duy</h5>
+                                <p class="text-muted small mb-0">Dân Ca</p>
+                            </div>
+                        </div>
+                    </div>
+                      <div class="col-md-3">
+                        <div class="song-card">
+                            <div class="position-relative overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=300&h=300&fit=crop" alt="Trịnh Công Sơn" class="w-100">
+                            </div>
+                            <div class="p-3">
+                                <h5 class="fw-bold mb-1">Trịnh Công Sơn</h5>
+                                <p class="text-muted small mb-0">Trữ Tình</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="song-card">
+                            <div class="position-relative overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1497032628192-86f99bcd76bc?w=300&h=300&fit=crop" alt="Vũ Thành An" class="w-100">
+                            </div>
+                            <div class="p-3">
+                                <h5 class="fw-bold mb-1">Vũ Thành An</h5>
+                                <p class="text-muted small mb-0">Nhạc Không Tên</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="song-card">
+                            <div class="position-relative overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=300&h=300&fit=crop" alt="Hoàng Hiệp" class="w-100">
+                            </div>
+                            <div class="p-3">
+                                <h5 class="fw-bold mb-1">Hoàng Hiệp</h5>
+                                <p class="text-muted small mb-0">Cách Mạng</p>
+                            </div>
+                        </div>
+                    </div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<footer class="vc-footer">
+    <div class="vc-footer__container">
+        <div class="vc-footer__grid">
+
+            <!-- Company Info -->
+            <div class="vc-footer__company">
+                <div class="vc-footer__brand">
+                    <div class="vc-footer__logo-wrap">
+                        <svg class="vc-footer__logo-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z">
+                            </path>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="vc-footer__brand-title">Vietnam Copyright</div>
+                        <div class="vc-footer__brand-sub">VIPS - Vietnam Copyright Services</div>
+                    </div>
+                </div>
+
+                <p class="vc-footer__desc">
+                    Công ty Cổ phần Dịch vụ Bản quyền Việt Nam - Đơn vị hàng đầu cung cấp giải pháp bản quyền toàn diện,
+                    bảo vệ quyền sở hữu trí tuệ cho cá nhân và tổ chức trong lĩnh vực âm nhạc.
+                </p>
+
+                <div class="vc-footer__contact">
+                    <p>📧 Email: copyright@vietnamcopyright.vn</p>
+                    <p>📞 Hotline: 0967.490.056</p>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="vc-footer__col">
+                <h4 class="vc-footer__title">Danh Mục</h4>
+                <ul class="vc-footer__list">
+                    <li><a href="#" class="vc-footer__link">Tác Giả</a></li>
+                    <li><a href="#" class="vc-footer__link">Bài Hát</a></li>
+                    <li><a href="#" class="vc-footer__link">Thể Loại</a></li>
+                    <li><a href="#" class="vc-footer__link">Dịch Vụ</a></li>
+                </ul>
+            </div>
+
+            <!-- Support -->
+            <div class="vc-footer__col">
+                <h4 class="vc-footer__title">Hỗ Trợ</h4>
+                <ul class="vc-footer__list">
+                    <li><a href="#" class="vc-footer__link">Hướng Dẫn</a></li>
+                    <li><a href="#" class="vc-footer__link">Câu Hỏi Thường Gặp</a></li>
+                    <li><a href="#" class="vc-footer__link">Liên Hệ</a></li>
+                    <li><a href="#" class="vc-footer__link">Điều Khoản</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="vc-footer__bottom">
+            © 2025 Vietnam Copyright Services Joint Stock Company (VIPS). All rights reserved.
+        </div>
+    </div>
+</footer>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
